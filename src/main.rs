@@ -1,19 +1,13 @@
-slint::slint! {
-    export component MainWindow inherits Window {
-        width: 300px;
-        height: 200px;
-
-        Text {
-            text: "Hello, World!";
-            color: blue;
-            font-size: 24px;
-            horizontal-alignment: center;
-            vertical-alignment: center;
-        }
-    }
-}
+use slint::ComponentHandle;
+mod ui;
+use ui::MainWindow;
 
 fn main() -> Result<(), slint::PlatformError> {
     let app = MainWindow::new()?;
+
+    app.on_app_exit(|| {
+        let _ = slint::quit_event_loop();
+    });
+
     app.run()
 }
